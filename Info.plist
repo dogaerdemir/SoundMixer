@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleAllowMixedLocalizations</key>
+	<true/>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>Sound Mixer uses Bluetooth to show headphone battery levels and adjust listening features.</string>
+	<key>NSAudioCaptureUsageDescription</key>
+	<string>Sound Mixer processes system audio locally to adjust the volume of individual apps. It does not save recordings.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Some devices require audio input access for routing app audio. Sound Mixer does not record your microphone.</string>
+</dict>
+</plist>

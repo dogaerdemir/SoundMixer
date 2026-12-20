@@ -1,0 +1,3 @@
+"NSBluetoothAlwaysUsageDescription" = "Sound Mixer, kulaklığın pil düzeyini göstermek ve ses özelliklerini yönetmek için Bluetooth kullanır.";
+"NSAudioCaptureUsageDescription" = "Sound Mixer, uygulamaların ses düzeyini ayrı ayrı ayarlamak için sistem sesini Mac’inizde işler. Ses kaydı saklamaz.";
+"NSMicrophoneUsageDescription" = "Bazı aygıtlarda uygulama sesini yönlendirmek için ses girişi izni gerekir. Sound Mixer mikrofonunuzu kaydetmez.";

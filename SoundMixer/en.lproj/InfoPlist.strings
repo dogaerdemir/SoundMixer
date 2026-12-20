@@ -1,0 +1,3 @@
+"NSBluetoothAlwaysUsageDescription" = "Sound Mixer uses Bluetooth to show headphone battery levels and adjust listening features.";
+"NSAudioCaptureUsageDescription" = "Sound Mixer processes system audio locally to adjust the volume of individual apps. It does not save recordings.";
+"NSMicrophoneUsageDescription" = "Some devices require audio input access for routing app audio. Sound Mixer does not record your microphone.";
