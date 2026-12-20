@@ -16,6 +16,12 @@ Bir video izlerken müziği kısabilir veya tarayıcının sesini tamamen kapata
 
 ## Kurulum
 
+[Mac için Sound Mixer 1.0.0’ı indir](https://github.com/dogaerdemir/SoundMixer/releases/download/v1.0.0/SoundMixer-1.0.0.dmg) · [Tüm sürümler](https://github.com/dogaerdemir/SoundMixer/releases) · [SHA-256](https://github.com/dogaerdemir/SoundMixer/releases/download/v1.0.0/SoundMixer-1.0.0.dmg.sha256)
+
+Disk görüntüsünü açın, **Sound Mixer**’ı **Uygulamalar** klasörüne sürükleyin ve oradan çalıştırın. Aynı dosya macOS 26 veya üzerini kullanan Apple Silicon ve Intel Mac’lerde çalışır. Uygulama ve disk görüntüsü Developer ID ile imzalanmış ve Apple’ın noter denetiminden geçmiştir. Xcode yalnızca kaynak koddan derlemek için gerekir.
+
+## Kaynak koddan derleme
+
 macOS 26 veya daha yeni bir sürüm ve Xcode 27.3 veya üzeri gerekir. Xcode ayarlarında komut satırı araçları için tam Xcode kurulumunu seçin. Varsayılan derleme yerel imza kullanır. Geliştirici hesabı gerektirmez ve ek paket indirmez.
 
 1. Kaynak arşivini indirip açın veya depoyu klonlayın.

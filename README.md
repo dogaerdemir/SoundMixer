@@ -14,7 +14,13 @@
 
 Keep a video audible while you turn down music or mute a noisy browser. Sound Mixer remembers each app’s level on your Mac. You can switch input and output devices from the same panel.
 
-## Build and run
+## Install
+
+[Download Sound Mixer 1.0.0 for Mac](https://github.com/dogaerdemir/SoundMixer/releases/download/v1.0.0/SoundMixer-1.0.0.dmg) · [All releases](https://github.com/dogaerdemir/SoundMixer/releases) · [SHA-256](https://github.com/dogaerdemir/SoundMixer/releases/download/v1.0.0/SoundMixer-1.0.0.dmg.sha256)
+
+Open the disk image, drag **Sound Mixer** to **Applications**, then launch it from there. The same download runs on Apple silicon and Intel Macs with macOS 26 or later. The app and disk image are signed with Developer ID and notarized by Apple. Xcode is only needed to build from source.
+
+## Build from source
 
 Use a Mac with macOS 26 or later and Xcode 27.3 or later. Select the full Xcode installation in Xcode’s command line tools settings. The default build uses local signing, requires no Apple developer team and downloads no packages.
 
