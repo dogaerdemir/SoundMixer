@@ -16,9 +16,15 @@ Bir video izlerken müziği kısabilir veya tarayıcının sesini tamamen kapata
 
 ## Kurulum
 
-[Mac için Sound Mixer 1.0.0’ı indir](https://github.com/dogaerdemir/SoundMixer/releases/download/v1.0.0/SoundMixer-1.0.0.dmg) · [Tüm sürümler](https://github.com/dogaerdemir/SoundMixer/releases) · [SHA-256](https://github.com/dogaerdemir/SoundMixer/releases/download/v1.0.0/SoundMixer-1.0.0.dmg.sha256)
+[Mac için Sound Mixer 1.0.1’i indir](https://github.com/dogaerdemir/SoundMixer/releases/download/v1.0.1/SoundMixer-1.0.1.dmg) · [Tüm sürümler](https://github.com/dogaerdemir/SoundMixer/releases) · [SHA-256](https://github.com/dogaerdemir/SoundMixer/releases/download/v1.0.1/SoundMixer-1.0.1.dmg.sha256)
 
 Disk görüntüsünü açın, **Sound Mixer**’ı **Uygulamalar** klasörüne sürükleyin ve oradan çalıştırın. Aynı dosya macOS 26 veya üzerini kullanan Apple Silicon ve Intel Mac’lerde çalışır. Uygulama ve disk görüntüsü Developer ID ile imzalanmış ve Apple’ın noter denetiminden geçmiştir. Xcode yalnızca kaynak koddan derlemek için gerekir.
+
+## Güncellemeler
+
+**1.0.0 kullanıyorsanız** Sound Mixer’dan çıkın ve Uygulamalar’daki kopyayı yeni disk görüntüsündeki uygulamayla değiştirin. 1.0.0 sürümünde güncelleyici bulunmadığı için bu ilk geçişi elle yapmanız gerekir.
+
+1.0.1’den itibaren dağıtılan uygulama açıkken GitHub Releases üzerinden günde bir kez güncellemeleri denetler. Sparkle imzaları doğrular ve güncellemeleri otomatik yükleyebilir. macOS onay vermenizi veya uygulamayı yeniden başlatmanızı isteyebilir. Elle denetlemek için menü çubuğundaki simgeye sağ tıklayıp **Güncellemeleri Denetle…** seçeneğini kullanın. Her güncellemeyi önce incelemek için **Güncellemeleri Otomatik Yükle** seçeneğini, yalnızca elle denetlemek için **Güncellemeleri Otomatik Denetle** seçeneğini kapatın.
 
 ## Kaynak koddan derleme
 
@@ -69,6 +75,6 @@ Sound Mixer, SwiftUI, AppKit ve Core Audio kullanır. Ses işleme için geçici 
 
 ## Dağıtım ve lisans
 
-[Derleme kılavuzu](BUILDING.md) disk görüntüsü oluşturmayı, Developer ID ile imzalamayı ve isteğe bağlı Sparkle güncellemelerini açıklar. Varsayılan derleme güncelleme sorgusu yapmaz.
+[Derleme kılavuzu](BUILDING.md) disk görüntüsü oluşturmayı, Developer ID ile imzalamayı ve imzalı Sparkle güncellemelerini açıklar. Varsayılan derleme güncelleme sorgusu yapmaz.
 
 Telif hakkı © 2026 Doğa Erdemir. Sound Mixer, yalnızca [GNU Genel Kamu Lisansı sürüm 3](LICENSE) (`GPL-3.0-only`) koşullarıyla, garanti verilmeksizin dağıtılır. Apple, Mac, macOS ve AirPods, Apple Inc. şirketinin ticari markalarıdır. Sound Mixer bağımsız bir projedir.

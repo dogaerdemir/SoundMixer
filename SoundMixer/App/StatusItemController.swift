@@ -25,6 +25,7 @@ final class StatusItemController: NSObject, NSMenuDelegate {
 #if SOUND_MIXER_SPARKLE
     private let updates = SPUStandardUpdaterController(startingUpdater: true, updaterDelegate: nil, userDriverDelegate: nil)
     private var automaticUpdatesItem: NSMenuItem?
+    private var automaticInstallItem: NSMenuItem?
 #endif
 
     override init() {
@@ -148,6 +149,8 @@ final class StatusItemController: NSObject, NSMenuDelegate {
         check.target = updates
         automaticUpdatesItem = menu.addItem(withTitle: String(localized: "Check for Updates Automatically"), action: #selector(toggleUpdates), keyEquivalent: "")
         automaticUpdatesItem?.target = self
+        automaticInstallItem = menu.addItem(withTitle: String(localized: "Install Updates Automatically"), action: #selector(toggleAutomaticInstall), keyEquivalent: "")
+        automaticInstallItem?.target = self
         menu.addItem(.separator())
 #endif
         let login = NSMenuItem(title: String(localized: "Launch at Login"), action: #selector(toggleLaunchAtLogin(_:)), keyEquivalent: "")
@@ -164,13 +167,20 @@ final class StatusItemController: NSObject, NSMenuDelegate {
     func menuNeedsUpdate(_ menu: NSMenu) {
         launchAtLoginItem?.state = LoginItem.isEnabled ? .on : .off
 #if SOUND_MIXER_SPARKLE
-        automaticUpdatesItem?.state = updates.updater.automaticallyChecksForUpdates ? .on : .off
+        let checking = updates.updater.automaticallyChecksForUpdates
+        automaticUpdatesItem?.state = checking ? .on : .off
+        automaticInstallItem?.isHidden = !checking || !updates.updater.allowsAutomaticUpdates
+        automaticInstallItem?.state = updates.updater.automaticallyDownloadsUpdates ? .on : .off
 #endif
     }
 
 #if SOUND_MIXER_SPARKLE
     @objc private func toggleUpdates() {
         updates.updater.automaticallyChecksForUpdates.toggle()
+    }
+
+    @objc private func toggleAutomaticInstall() {
+        updates.updater.automaticallyDownloadsUpdates.toggle()
     }
 #endif
 

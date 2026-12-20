@@ -16,9 +16,15 @@ Keep a video audible while you turn down music or mute a noisy browser. Sound Mi
 
 ## Install
 
-[Download Sound Mixer 1.0.0 for Mac](https://github.com/dogaerdemir/SoundMixer/releases/download/v1.0.0/SoundMixer-1.0.0.dmg) · [All releases](https://github.com/dogaerdemir/SoundMixer/releases) · [SHA-256](https://github.com/dogaerdemir/SoundMixer/releases/download/v1.0.0/SoundMixer-1.0.0.dmg.sha256)
+[Download Sound Mixer 1.0.1 for Mac](https://github.com/dogaerdemir/SoundMixer/releases/download/v1.0.1/SoundMixer-1.0.1.dmg) · [All releases](https://github.com/dogaerdemir/SoundMixer/releases) · [SHA-256](https://github.com/dogaerdemir/SoundMixer/releases/download/v1.0.1/SoundMixer-1.0.1.dmg.sha256)
 
 Open the disk image, drag **Sound Mixer** to **Applications**, then launch it from there. The same download runs on Apple silicon and Intel Macs with macOS 26 or later. The app and disk image are signed with Developer ID and notarized by Apple. Xcode is only needed to build from source.
+
+## Updates
+
+**Upgrading from 1.0.0?** Quit Sound Mixer and replace the app in Applications with the copy from the new disk image. Version 1.0.0 has no built-in updater, so this first upgrade is manual.
+
+Starting with 1.0.1, the distributed app checks GitHub Releases once a day while running. Sparkle verifies signed updates and can install them automatically. macOS may ask for approval or a relaunch. Right-click the menu bar icon to **Check for Updates…** immediately. Turn off **Install Updates Automatically** to review each update, or turn off **Check for Updates Automatically** to check only on demand.
 
 ## Build from source
 
@@ -69,6 +75,6 @@ The app uses SwiftUI, AppKit and Core Audio. It creates temporary audio devices 
 
 ## Distribution and license
 
-[Building a disk image](BUILDING.md) covers local packages, Developer ID signing and optional Sparkle updates. The default source build does not check for updates.
+[Building a disk image](BUILDING.md) covers local packages, Developer ID signing and signed Sparkle updates. The default source build does not check for updates.
 
 Copyright © 2026 Doğa Erdemir. Sound Mixer is free software under the [GNU General Public License, version 3 only](LICENSE) (`GPL-3.0-only`), without warranty. Apple, Mac, macOS and AirPods are trademarks of Apple Inc. This is an independent project.

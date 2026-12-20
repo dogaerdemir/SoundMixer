@@ -33,38 +33,38 @@ python -m pip install 'dmgbuild==1.6.5'
 
 The default directory is `dist/`. Use an empty `DIST_DIR` for a new build of the same version. Files ending in `-local.dmg` are for local review only. Do not distribute them as trusted desktop downloads. The source archive is built independently with `git archive`.
 
-## Signing for distribution
+## Signing and updates
 
-Review the version and increment the build number for each release. The release script requires the full name of a valid Developer ID Application identity in the login keychain. Set `DEVELOPER_ID_APPLICATION` in the environment. The signing timestamp service requires network access. The release build signs the app and container. It does not upload the DMG to a host.
+Release packages always include [Sparkle 2.11.0](https://github.com/sparkle-project/Sparkle/releases/tag/2.11.0) and its license. The packaging script checks the framework archive against a pinned SHA-256 digest. Local builds omit the updater unless explicitly packaged with `WITH_SPARKLE=1`.
 
-```sh
-./script/package.sh release
-```
+Set `DEVELOPER_ID_APPLICATION` to the full name of your Developer ID Application signing identity and `NOTARY_PROFILE` to a Keychain profile for the same team. Forks must set their own `SOUNDMIXER_REPOSITORY` in the form `owner/repository` and use their own signing keys. The upstream repository is `dogaerdemir/SoundMixer`. Keep the same variables for packaging and finalization.
 
-To request notarization, set `NOTARY_PROFILE` to your own `notarytool` Keychain profile. The following separate, explicit command submits the specified image to Apple. Run it only when ready to transfer that build. For version 1.0.0 use the following path.
+### One-time setup
 
-```sh
-./script/finalize.sh --notarize dist/SoundMixer-1.0.0.dmg
-```
-
-After Apple accepts the submission, the script staples and validates the ticket, checks Gatekeeper, updates the checksum, and writes the Homebrew cask. Keep the notarization result plist private. Inspect the mounted app and verify its permissions before publishing. See [Apple’s notarization guide](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution).
-
-## Optional signed updates
-
-For a build with Sparkle, set `SOUNDMIXER_REPOSITORY` to the intended GitHub owner and repository in the form `owner/repository`. The default is `dogaerdemir/SoundMixer`. Set it consistently for packaging and finalization. Forks must use their own repository and signing key.
-
-The optional dependency script verifies the pinned [Sparkle 2.11.0](https://github.com/sparkle-project/Sparkle/releases/tag/2.11.0) archive. Its license is copied into the app when embedded. To create or reuse the project’s signing key in the macOS Keychain, run the first two commands below once. Keep the private key secure across releases. The remaining command builds the Developer ID version with the updater.
+For a new distribution, create an EdDSA signing key in Keychain. If an account already exists, the tool reuses it. The default account is `SoundMixer`. To change it, export `SPARKLE_ACCOUNT` before running these commands.
 
 ```sh
 sparkle="$(./script/sparkle.sh)"
-"$sparkle/bin/generate_keys" --account SoundMixer
-WITH_SPARKLE=1 ./script/package.sh release
+"$sparkle/bin/generate_keys" --account "${SPARKLE_ACCOUNT:-SoundMixer}"
 ```
 
-For an offline signing rehearsal after caching the dependency, local mode also accepts a base64-encoded 32-byte public key in `SPARKLE_PUBLIC_KEY` with `WITH_SPARKLE=1`. No private key is needed to package that local build. Do not publish it.
+Keep a secure backup of the signing key outside this repository. Reuse the same key for every update. Before changing keys, consult [Sparkle’s documentation](https://sparkle-project.org/documentation/). The app requires a signed feed bound to the bundle identifier. It verifies the update archive before extraction. Keep the Developer ID team and bundle identifier stable.
 
-If using a different Keychain account, set `SPARKLE_ACCOUNT` for all steps. The signed build checks for updates only on request until the user enables automatic checks. The finalization command creates `appcast.xml` with a signed enclosure. Include that file in the latest stable GitHub release at the same time as its DMG. Verify both URLs and test an upgrade from the previous release. See [Sparkle’s publishing guide](https://sparkle-project.org/documentation/publishing/).
+### Each release
 
-## Release files
+1. Increase both the marketing version and the numeric build number. Use the same values in both configurations. Version 1.0.1 is build 3.
+2. Run the packaging command in the Python environment above. Signing contacts Apple’s timestamp service. Use an empty `DIST_DIR` for a rebuild.
+3. Run the separate notarization command for the new image when ready to send it to Apple.
 
-Use tags of the form `v1.0.0`. Publish the matching source code and license with every binary. Upload the final DMG, its refreshed SHA-256 file, and the appcast if enabled. GitHub generates source archives from the tag. Put the generated `sound-mixer.rb` in your own Homebrew tap under `Casks/` only after its referenced release exists. The cask generator takes its checksum from the final bytes of the image. No script pushes a Git branch, creates a GitHub release or modifies a tap.
+```sh
+./script/package.sh release
+./script/finalize.sh --notarize dist/SoundMixer-1.0.1.dmg
+```
+
+The second command waits for acceptance, staples and checks the ticket, refreshes the checksum, generates a Homebrew cask and signs the appcast. It verifies the feed, version, bundle identifier, URL and signed enclosure. Keep the notary result plist private. See [Apple’s notarization guide](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution).
+
+### GitHub Releases
+
+Create a stable release with a tag such as `v1.0.1` on the matching source commit. Attach the final DMG, its `.dmg.sha256` checksum and **appcast.xml** together. Mark that release as latest. The app reads [the latest signed feed](https://github.com/dogaerdemir/SoundMixer/releases/latest/download/appcast.xml) and the feed points to the versioned DMG. Changing the DMG after signing invalidates the enclosure. Skipping the feed in a later release breaks automatic discovery.
+
+Verify the public download against the checksum and the signed feed. Check for updates from the previous Sparkle-enabled version when available. Users on 1.0.0 need one manual install. The generated cask is for a separate tap. No script publishes files or pushes Git branches. See [Sparkle’s publishing guide](https://sparkle-project.org/documentation/publishing/).

@@ -20,6 +20,7 @@ cask "sound-mixer" do
   desc "Per-app volume and audio device controls in the menu bar"
   homepage "https://github.com/$repository"
 
+  auto_updates true
   depends_on macos: ">= :tahoe"
 
   app "Sound Mixer.app"

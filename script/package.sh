@@ -12,6 +12,7 @@ identity=-
 stamp=--timestamp=none
 suffix=-local
 if [[ "$mode" == release ]]; then
+    updates=1
     identity="${DEVELOPER_ID_APPLICATION:?Set DEVELOPER_ID_APPLICATION to your full Developer ID Application identity}"
     [[ "$identity" == "Developer ID Application: "* ]] || { echo "Use a Developer ID Application certificate." >&2; exit 2; }
     fingerprint="$(security find-identity -p codesigning -v | awk -F '"' -v name="$identity" '
@@ -65,7 +66,12 @@ sign() {
 if [[ "$updates" == 1 ]]; then
     plutil -insert SUFeedURL -string "https://github.com/$repository/releases/latest/download/appcast.xml" "$info"
     plutil -insert SUPublicEDKey -string "$key" "$info"
-    plutil -insert SUEnableAutomaticChecks -bool NO "$info"
+    plutil -insert SUEnableAutomaticChecks -bool YES "$info"
+    plutil -insert SUScheduledCheckInterval -integer 86400 "$info"
+    plutil -insert SUAutomaticallyUpdate -bool YES "$info"
+    plutil -insert SUVerifyUpdateBeforeExtraction -bool YES "$info"
+    plutil -insert SURequireSignedFeed -bool YES "$info"
+    plutil -insert SURequireFeedBundleIdentifier -bool YES "$info"
     plutil -insert SUSendProfileInfo -bool NO "$info"
     framework="$app/Contents/Frameworks/Sparkle.framework"
     ditto --norsrc --noextattr "$sparkle/Sparkle.framework" "$framework"
